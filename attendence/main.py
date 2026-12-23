@@ -1,7 +1,6 @@
 from datetime import datetime
 import os
 
-# File creation
 if not os.path.exists("students.txt"):
     with open("students.txt", "w") as f:
         f.write("RegNo|Name\n")
@@ -10,8 +9,6 @@ if not os.path.exists("attendance.txt"):
     with open("attendance.txt", "w") as f:
         f.write("Date|AbsentRegNos\n")
 
-
-# Load student details
 def load_students():
     students = {}
     with open("students.txt", "r") as f:
@@ -21,8 +18,6 @@ def load_students():
                 students[data[0]] = data[1]
     return students
 
-
-# Load attendance details
 def load_attendance():
     records = {}
     with open("attendance.txt", "r") as f:
@@ -32,8 +27,6 @@ def load_attendance():
                 records[data[0]] = data[1]
     return records
 
-
-# Add students
 def add_students():
     students = load_students()
 
@@ -59,16 +52,12 @@ def add_students():
 
     print("Student details saved!")
 
-
-# Save attendance
 def save_attendance(records):
     with open("attendance.txt", "w") as f:
         f.write("Date|AbsentRegNos\n")
         for date, absent in records.items():
             f.write(date + "|" + absent + "\n")
 
-
-# Mark attendance
 def mark_attendance():
     students = load_students()
     records = load_attendance()
@@ -118,7 +107,7 @@ def mark_attendance():
     print("Present:", len(students) - len(absent), "of", len(students))
 
 
-# Student report
+
 def student_report():
     students = load_students()
     records = load_attendance()
@@ -146,8 +135,6 @@ def student_report():
         needed = max(0, 3 * held - 4 * attended)
         print("Needs", needed, "more classes in a row")
 
-
-# Students below 75%
 def below_75():
     students = load_students()
     records = load_attendance()
@@ -177,8 +164,6 @@ def below_75():
     if not found:
         print("No students below 75%")
 
-
-# Daily present count
 def daily_report():
     students = load_students()
     records = load_attendance()
@@ -194,8 +179,6 @@ def daily_report():
     print("Students Present:",
           len(students) - len(absent), "of", len(students))
 
-
-# Monthly report
 def monthly_report():
     students = load_students()
     records = load_attendance()
@@ -235,17 +218,55 @@ def monthly_report():
     print("Classes Held:", held)
     print("Percentage:", round(percentage, 2), "%")
 
+def update_student():
+    students = load_students()
+    regno = input("Enter register number: ")
 
-# Main menu
+    if regno not in students:
+        print("Student not found")
+        return
+
+    new_name = input("Enter new name: ")
+
+    students[regno] = new_name
+
+    with open("students.txt", "w") as f:
+        f.write("RegNo|Name\n")
+        for r, n in students.items():
+            f.write(r + "|" + n + "\n")
+
+    print("Student updated!")
+
+
+def delete_student():
+    students = load_students()
+    regno = input("Enter register number: ")
+
+    if regno not in students:
+        print("Student not found")
+        return
+
+    del students[regno]
+
+    with open("students.txt", "w") as f:
+        f.write("RegNo|Name\n")
+        for r, n in students.items():
+            f.write(r + "|" + n + "\n")
+
+    print("Student deleted")
+
 while True:
-    print("\n--- ATTENDANCE REGISTER ---")
+    print("\nATTENDANCE REGISTER")
     print("1. Add Students")
     print("2. Mark Attendance")
     print("3. Student Report")
     print("4. Students Below 75%")
     print("5. Daily Present Count")
     print("6. Monthly Report")
-    print("7. Exit")
+    print("7. Update Student")
+    print("8. Delete Student")
+    print("9. Exit")
+
 
     choice = input("\nEnter your choice: ")
 
@@ -262,8 +283,13 @@ while True:
     elif choice == "6":
         monthly_report()
     elif choice == "7":
-        print("Program closed!")
+        update_student()
+    elif choice == "8":
+        delete_student()
+    elif choice == "9":
+        print("Program closed")
         break
     else:
         print("Invalid choice")
-        
+
+    
